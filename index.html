@@ -341,7 +341,7 @@ kbd{font:700 10.5px var(--mono);color:var(--amber);border:1px solid #4a3a1c;back
 <div id="help">
   <div class="hpanel">
     <h3>ПУЛЬТ ГОЛОКАРТЫ</h3>
-    <div class="sub">ИНСТРУКЦИЯ ОПЕРАТОРА • ВЕРСИЯ 1.7</div>
+    <div class="sub">ИНСТРУКЦИЯ ОПЕРАТОРА • ВЕРСИЯ 1.8</div>
     <h5>НАВИГАЦИЯ</h5>
     <ul><li><b>ЛКМ / палец</b> — вращение орбиты, <b>ПКМ / два пальца</b> — панорама, <b>колесо / щипок</b> — масштаб.</li><li><b>Клик по куполу или подписи</b> — досье отсека; <b>двойной клик</b> — фокус камеры.</li></ul>
     <h5>СЛОИ</h5>
@@ -372,7 +372,7 @@ kbd{font:700 10.5px var(--mono);color:var(--amber);border:1px solid #4a3a1c;back
 
 <script type="module">
 /* ================================================================
-   ТЮРЕМНАЯ ЛУНА ГУЛТА — тактическая 3D-голокарта станции (v1.7)
+   ТЮРЕМНАЯ ЛУНА ГУЛТА — тактическая 3D-голокарта станции (v1.8)
    ================================================================ */
 const $=s=>document.querySelector(s);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -830,7 +830,8 @@ function furnish(rec){
     const hs=new THREE.Sprite(M.glowSprite.clone());hs.material.color.set(0x39d7e6);hs.material.opacity=.4;hs.scale.setScalar(3);hs.position.y=1.55;g.add(hs);
     for(let i=0;i<4;i++){const a=i*TAU/4+Math.PI/4,x=Math.sin(a)*2.5,z=Math.cos(a)*2.5;
       const t=table(1.6,.65,.78,M.steelBlue);t.position.set(x,0,z);t.rotation.y=a;g.add(t);
-      const mo=monitor(-.2);mo.position.set(x-Math.sin(a)*.12,.82,z-Math.cos(a)*.12);mo.rotation.y=a+Math.PI;g.add(mo);
+      // мониторы консолей развёрнуты на 180° — экранами к операторам
+      const mo=monitor(-.2);mo.position.set(x-Math.sin(a)*.12,.82,z-Math.cos(a)*.12);mo.rotation.y=a;g.add(mo);
       const ch=stool(.18,.46);ch.position.set(x+Math.sin(a)*.7,0,z+Math.cos(a)*.7);g.add(ch)}
     [[-1.6,-3.1],[1.6,-3.1]].forEach(([x,z])=>{const fr=box(2.44,1.39,.08,M.steelDark);fr.position.set(x,1.55,z-.05);g.add(fr);
       const sc=new THREE.Mesh(new THREE.PlaneGeometry(2.3,1.25),M.screen);sc.position.set(x,1.55,z);g.add(sc)});
@@ -872,7 +873,6 @@ function furnish(rec){
         g.add(cell);
       }
     });
-    // компьютерный стол — на стороне, противоположной коридору
     const desk=table(1.4,.6,.76,M.steelBlue);desk.position.set(0,0,-2.2);g.add(desk);
     const mo=monitor();mo.position.set(0,.8,-2.05);mo.rotation.y=Math.PI;g.add(mo);
     const ch=stool(.18,.46);ch.position.set(0,0,-2.75);g.add(ch);
@@ -1638,7 +1638,6 @@ function bindUI(){
   $('#portA').innerHTML=SVG_A;$('#portT').innerHTML=SVG_T;
   const rangeFill=inp=>{const p=(inp.value-inp.min)/(inp.max-inp.min)*100;inp.style.setProperty('--p',p+'%')};
   ['rSun','rGlow','rFog','rFig'].forEach(id=>rangeFill($('#'+id)));
-  // синхронизация круглых переключателей
   document.querySelectorAll('.tg input').forEach(inp=>{
     const sync=()=>inp.closest('.tg').classList.toggle('on',inp.checked);
     sync();inp.addEventListener('change',sync);
